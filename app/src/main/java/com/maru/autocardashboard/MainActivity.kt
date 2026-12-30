@@ -36,7 +36,6 @@ import com.maru.autocardashboard.databinding.ActivityMainBinding
 import com.maru.autocardashboard.databinding.DialogAddPlaceBinding
 import com.maru.autocardashboard.databinding.DialogPlacesMenuBinding
 import com.maru.autocardashboard.media.MediaControlBridge
-import com.maru.autocardashboard.media.NowPlayingState
 import com.maru.autocardashboard.ui.FavoritePlaceAdapter
 import com.maru.autocardashboard.util.CarLauncherUtils
 import org.osmdroid.config.Configuration
@@ -64,7 +63,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
     private val clockRunnable = object : Runnable {
         override fun run() {
             binding.tvClock.text = timeFormat.format(Date())
-            updateSongProgress(MediaControlBridge.currentState)
+            renderMediaState()
             clockHandler.postDelayed(this, 1000L)
         }
     }
@@ -139,10 +138,7 @@ class MainActivity : AppCompatActivity(), LocationListener {
         clockHandler.post(clockRunnable)
 
         registerReceiver(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-
-        MediaControlBridge.setListener { state -> renderNowPlaying(state) }
-        MediaControlBridge.refreshFromSystem(this)
-        updateMediaPermissionHint()
+        renderMediaState()
 
         checkAndStartGps()
     }
@@ -150,7 +146,6 @@ class MainActivity : AppCompatActivity(), LocationListener {
     override fun onPause() {
         clockHandler.removeCallbacks(clockRunnable)
         stopLocationUpdates()
-        MediaControlBridge.setListener(null)
         runCatching { unregisterReceiver(batteryReceiver) }
         binding.mapView.onPause()
         super.onPause()
@@ -206,61 +201,42 @@ class MainActivity : AppCompatActivity(), LocationListener {
     }
 
     private fun setupMediaWidget() {
-        binding.btnMediaPrev.setOnClickListener { MediaControlBridge.skipPrevious(this) }
-        binding.btnMediaPlayPause.setOnClickListener { MediaControlBridge.playPause(this) }
-        binding.btnMediaNext.setOnClickListener { MediaControlBridge.skipNext(this) }
+        binding.btnMediaPrev.setOnClickListener {
+            MediaControlBridge.skipPrevious(this)
+            clockHandler.postDelayed({ renderMediaState() }, 250L)
+        }
+        binding.btnMediaPlayPause.setOnClickListener {
+            MediaControlBridge.playPause(this)
+            clockHandler.postDelayed({ renderMediaState() }, 250L)
+        }
+        binding.btnMediaNext.setOnClickListener {
+            MediaControlBridge.skipNext(this)
+            clockHandler.postDelayed({ renderMediaState() }, 250L)
+        }
 
         binding.ivAlbumArt.setOnClickListener { MediaControlBridge.openActiveMusicApp(this) }
-        binding.tvMediaPermissionHint.setOnClickListener {
-            runCatching {
-                startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-            }.onFailure {
-                Toast.makeText(this, "กรุณาเปิดสิทธิ์เข้าถึงการแจ้งเตือนในตั้งค่าระบบ", Toast.LENGTH_SHORT).show()
-            }
-        }
+        binding.tvMediaPermissionHint.visibility = View.GONE
     }
 
     private fun setupTripPill() {
         binding.tripInfoPill.setOnClickListener { showPlacesMenuDialog() }
     }
 
-    private fun updateMediaPermissionHint() {
-        val granted = MediaControlBridge.isNotificationAccessGranted(this)
-        binding.tvMediaPermissionHint.visibility = if (granted) View.GONE else View.VISIBLE
-    }
-
-    private fun renderNowPlaying(state: NowPlayingState) {
-        if (state.hasActiveSession && state.title.isNotBlank()) {
-            binding.tvSongTitle.text = state.title
-            binding.tvSongArtist.text = state.artist.ifBlank { "กำลังเล่นเพลง" }
-        } else {
-            binding.tvSongTitle.text = getString(R.string.media_idle_title)
-            binding.tvSongArtist.text = getString(R.string.media_idle_artist)
-        }
-
-        if (state.albumArt != null) {
-            binding.ivAlbumArt.scaleType = ImageView.ScaleType.CENTER_CROP
-            binding.ivAlbumArt.setImageBitmap(state.albumArt)
-        } else {
-            binding.ivAlbumArt.scaleType = ImageView.ScaleType.CENTER_INSIDE
-            binding.ivAlbumArt.setImageResource(R.drawable.ic_music_white)
-        }
-
-        binding.btnMediaPlayPause.setImageResource(
-            if (state.isPlaying) R.drawable.ic_pause else R.drawable.ic_play
+    private fun renderMediaState() {
+        val playing = MediaControlBridge.isMusicActive(this)
+        binding.tvSongTitle.text = getString(
+            if (playing) R.string.media_playing_title else R.string.media_idle_title
         )
-
-        updateSongProgress(state)
-        updateMediaPermissionHint()
-    }
-
-    private fun updateSongProgress(state: NowPlayingState) {
-        if (state.durationMs > 0L) {
-            val pct = ((state.positionMs * 100L) / state.durationMs).toInt().coerceIn(0, 100)
-            binding.pbSongProgress.progress = pct
-        } else {
-            binding.pbSongProgress.progress = 0
-        }
+        binding.tvSongArtist.text = getString(
+            if (playing) R.string.media_playing_artist else R.string.media_idle_artist
+        )
+        binding.ivAlbumArt.scaleType = ImageView.ScaleType.CENTER_INSIDE
+        binding.ivAlbumArt.setImageResource(R.drawable.ic_music_white)
+        binding.btnMediaPlayPause.setImageResource(
+            if (playing) R.drawable.ic_pause else R.drawable.ic_play
+        )
+        binding.pbSongProgress.isIndeterminate = false
+        binding.pbSongProgress.progress = if (playing) 100 else 0
     }
 
     private fun applyKeepScreenOn(enabled: Boolean) {
