@@ -7,6 +7,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     name: Build Debug APK
@@ -43,3 +46,52 @@ jobs:
           name: AutoCarDashboard-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+      - name: Generate QR Code and Release Notes
+        if: github.event_name != 'pull_request'
+        env:
+          APK_URL: https://github.com/${{ github.repository }}/releases/latest/download/app-debug.apk
+          QR_IMAGE_URL: https://github.com/${{ github.repository }}/releases/download/latest/apk-qr-code.png
+          RUN_NUM: ${{ github.run_number }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qrencode
+          qrencode -t PNG -s 10 -m 2 -o apk-qr-code.png "$APK_URL"
+          cat <<EOF > release-notes.md
+          ## Auto Car Dashboard — Build #$RUN_NUM
+
+          สแกน QR Code ด้านล่างด้วยมือถือ Android เพื่อดาวน์โหลด **app-debug.apk** และติดตั้งได้ทันที (ไม่ต้องแตกไฟล์ ZIP):
+
+          ![QR Code Download APK]($QR_IMAGE_URL)
+
+          - **ดาวน์โหลด APK โดยตรง:** [app-debug.apk]($APK_URL)
+          - **Commit:** \`${COMMIT_SHA:0:7}\`
+          EOF
+
+      - name: Publish Latest Release (APK + QR Code)
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Auto Car Dashboard (Latest APK)
+          body_path: release-notes.md
+          make_latest: "true"
+          files: |
+            app/build/outputs/apk/debug/app-debug.apk
+            apk-qr-code.png
+
+      - name: Write QR Code to Job Summary
+        if: github.event_name != 'pull_request'
+        env:
+          APK_URL: https://github.com/${{ github.repository }}/releases/latest/download/app-debug.apk
+          QR_IMAGE_URL: https://github.com/${{ github.repository }}/releases/download/latest/apk-qr-code.png
+        run: |
+          {
+            echo "## สแกน QR Code เพื่อดาวน์โหลด APK"
+            echo ""
+            echo "![QR Code Download APK]($QR_IMAGE_URL)"
+            echo ""
+            echo "- **ดาวน์โหลดโดยตรง:** $APK_URL"
+            echo "- **หน้า Releases:** https://github.com/${{ github.repository }}/releases/latest"
+          } >> "$GITHUB_STEP_SUMMARY"

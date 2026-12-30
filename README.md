@@ -4,6 +4,15 @@
 1. **Car Mode Dashboard** บนมือถือ / แท็บเล็ต / จอ Android ติดรถยนต์ (รองรับทั้งแนวตั้งและแนวนอนแบบ Split Cockpit)
 2. **Android Auto Projection** ผ่าน `androidx.car.app` (`CarAppService`) เพื่อแสดงผลบนหน้าจอรถยนต์ที่รองรับ Android Auto
 
+## ดาวน์โหลดเวอร์ชันล่าสุด (สแกน QR Code ได้เลย!)
+
+สแกน QR Code ด้านล่างด้วยกล้องมือถือ Android เพื่อดาวน์โหลด **`app-debug.apk`** และติดตั้งได้ทันที (ไม่ต้องแตกไฟล์ ZIP และไม่ต้องล็อกอิน GitHub):
+
+![QR Code Download APK](https://github.com/anusornsinarak/AutoCarDashboard/releases/download/latest/apk-qr-code.png)
+
+- **ลิงก์ดาวน์โหลดโดยตรง:** [app-debug.apk](https://github.com/anusornsinarak/AutoCarDashboard/releases/latest/download/app-debug.apk)
+- **หน้า Releases ทั้งหมด:** [Latest Release](https://github.com/anusornsinarak/AutoCarDashboard/releases/latest)
+
 ## ฟีเจอร์หลัก
 - **นาฬิกาและวันที่แบบเรียลไทม์** (ภาษาไทย)
 - **มาตรวัดความเร็ว GPS (Speedometer)** พร้อมแถบสีเปลี่ยนตามช่วงความเร็ว (ฟ้า → ส้ม → แดง)
