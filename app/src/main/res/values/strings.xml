@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auto Car Dashboard</string>
+    <string name="unit_kmh">กม./ชม.</string>
+    <string name="unit_mph">ไมล์/ชม.</string>
+    <string name="unit_km">กม.</string>
+    <string name="unit_mi">ไมล์</string>
+
+    <string name="gps_waiting">กำลังค้นหาสัญญาณ GPS…</string>
+    <string name="gps_ready">GPS พร้อมใช้งาน</string>
+    <string name="gps_disabled">กรุณาเปิด GPS</string>
+    <string name="gps_no_permission">แตะเพื่อให้สิทธิ์ตำแหน่ง GPS</string>
+
+    <string name="label_max_speed">สูงสุด</string>
+    <string name="label_avg_speed">เฉลี่ย</string>
+    <string name="label_trip_distance">ระยะทาง</string>
+    <string name="action_reset_trip">รีเซ็ตทริป</string>
+
+    <string name="section_quick_shortcuts">ทางลัดด่วน</string>
+    <string name="shortcut_maps">นำทาง</string>
+    <string name="shortcut_maps_sub">เปิด Google Maps</string>
+    <string name="shortcut_music">เพลง</string>
+    <string name="shortcut_music_sub">เปิดแอปฟังเพลง</string>
+    <string name="shortcut_phone">โทรศัพท์</string>
+    <string name="shortcut_phone_sub">เปิดแป้นโทรออก</string>
+    <string name="shortcut_voice">สั่งด้วยเสียง</string>
+    <string name="shortcut_voice_sub">Voice Assistant</string>
+
+    <string name="section_favorite_places">สถานที่ใช้บ่อย</string>
+    <string name="action_add_place">เพิ่มสถานที่</string>
+    <string name="empty_places">ยังไม่มีสถานที่บันทึกไว้ แตะ \"เพิ่มสถานที่\" เพื่อเพิ่ม</string>
+    <string name="action_keep_screen_on">เปิดจอค้าง</string>
+    <string name="action_keep_screen_off">พักจอปกติ</string>
+
+    <string name="dialog_add_place_title">เพิ่มสถานที่ใช้บ่อย</string>
+    <string name="hint_place_name">ชื่อสถานที่ (เช่น บ้าน, ที่ทำงาน)</string>
+    <string name="hint_place_address">ที่อยู่หรือคำค้นหาในแผนที่</string>
+    <string name="hint_place_category">ประเภท</string>
+    <string name="btn_save">บันทึก</string>
+    <string name="btn_cancel">ยกเลิก</string>
+    <string name="btn_delete">ลบ</string>
+    <string name="confirm_delete_place">ต้องการลบสถานที่ \"%1$s\" หรือไม่?</string>
+
+    <!-- Android Auto Car App strings -->
+    <string name="car_title_dashboard">Auto Car Dashboard</string>
+    <string name="car_title_places">สถานที่ใช้บ่อย</string>
+    <string name="car_title_shortcuts">ทางลัดด่วน</string>
+    <string name="car_title_trip">ข้อมูลความเร็ว &amp; ทริป</string>
+</resources>

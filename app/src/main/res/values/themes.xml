@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AutoCarDashboard" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:colorBackground">@color/car_bg</item>
+        <item name="colorSurface">@color/car_surface</item>
+        <item name="colorPrimary">@color/car_accent_cyan</item>
+        <item name="colorOnPrimary">#041016</item>
+        <item name="colorSecondary">@color/car_accent_emerald</item>
+        <item name="android:statusBarColor">@color/car_bg</item>
+        <item name="android:navigationBarColor">@color/car_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
