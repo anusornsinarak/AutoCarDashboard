@@ -11,8 +11,8 @@ android {
         applicationId = "com.maru.autocardashboard"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "2.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -60,4 +60,7 @@ dependencies {
     // Android for Cars App Library (Android Auto projection)
     implementation("androidx.car.app:app:1.7.0")
     implementation("androidx.car.app:app-projected:1.7.0")
+
+    // OpenStreetMap live map (free, no API key required)
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
 }

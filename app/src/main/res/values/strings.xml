@@ -46,4 +46,16 @@
     <string name="car_title_places">สถานที่ใช้บ่อย</string>
     <string name="car_title_shortcuts">ทางลัดด่วน</string>
     <string name="car_title_trip">ข้อมูลความเร็ว &amp; ทริป</string>
+
+    <!-- CarPlay Glassmorphism UI strings -->
+    <string name="poi_fuel">ปั๊มน้ำมัน</string>
+    <string name="poi_parking">ที่จอดรถ</string>
+    <string name="poi_food">ร้านอาหาร</string>
+    <string name="action_recenter">กลับตำแหน่งรถ</string>
+    <string name="media_idle_title">ยังไม่ได้เล่นเพลง</string>
+    <string name="media_idle_artist">แตะเพื่อเปิด Spotify / แอปเพลง</string>
+    <string name="media_permission_hint">แตะเพื่อเปิดสิทธิ์ดึงชื่อเพลง/ปกอัลบั้ม</string>
+    <string name="media_prev">เพลงก่อนหน้า</string>
+    <string name="media_play_pause">เล่นหรือหยุดเพลง</string>
+    <string name="media_next">เพลงถัดไป</string>
 </resources>
